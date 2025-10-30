@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="lv">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blekaut — Rekonstruē nakti komiksā</title>
+    <meta name="description" content="Blekaut — no ballītes atmiņām ģenerē supervaroņa stila komiksu. Viena sesija, privāts, Y2K tumšs stils." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2307070A'/%3E%3Ctext x='50' y='58' font-size='48' font-family='Arial' fill='%23ff2bd6' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+         :root {
+            --bg: #07070a;
+            --card: #0b0b0f;
+            --neon1: #ff2bd6;
+            --neon2: #00e6ff;
+            --accent-grad: linear-gradient(135deg, var(--neon1), var(--neon2));
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-2: rgba(255, 255, 255, 0.02);
+            --radius: 16px;
+            --max-width: 1100px;
+            --mono: 'Segoe UI Mono', 'Courier New', monospace;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%
+        }
+        
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background: radial-gradient(circle at 10% 10%, rgba(0, 230, 255, 0.035), transparent 8%), radial-gradient(circle at 90% 90%, rgba(255, 43, 214, 0.03), transparent 8%), var(--bg);
+            color: #e6eef8;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+        }
+        
+        header {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 76px;
+            height: 76px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 0, 0, 0.35) inset;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.00));
+            pointer-events: none;
+        }
+        
+        .logo h1 {
+            margin: 0;
+            font-size: 36px;
+            line-height: 1;
+            color: var(--neon1);
+            text-shadow: 0 0 8px rgba(255, 43, 214, 0.36);
+            font-family: var(--mono)
+        }
+        
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .brand h2 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 0.6px
+        }
+        
+        .brand p {
+            margin: 0;
+            color: #b9c9da;
+            font-size: 13px
+        }
+        
+        main {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        @media (max-width:980px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Left column card */
+        
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        
+        .hero {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        
+        .hero-visual {
+            width: 180px;
+            min-width: 120px;
+            height: 180px;
+            border-radius: 12px;
+            background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 6px), var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        
+        .hero-visual .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent-grad);
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12px;
+            color: #050505;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero h3 {
+            margin: 0 0 8px 0;
+            font-size: 22px
+        }
+        
+        .hero p {
+            margin: 0;
+            color: #b9c9da
+        }
+        /* Features */
+        
+        .features {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px
+        }
+        
+        @media (max-width:640px) {
+            .features {
+                grid-template-columns: 1fr
+            }
+        }
+        
+        .feat {
+            background: var(--glass);
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            font-size: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--neon2);
+            font-family: var(--mono);
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+        /* Right column: quick start */
+        
+        .quick {
+            position: sticky;
+            top: 24px;
+        }
+        
+        .cta {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 0;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            background: linear-gradient(90deg, var(--neon1), var(--neon2));
+            color: #040405;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 230, 255, 0.06) inset;
+            transition: transform .12s ease;
+        }
+        
+        .btn:active {
+            transform: translateY(2px)
+        }
+        
+        .ghost {
+            background: transparent;
+            color: #bcd6ea;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: none;
+        }
+        
+        .muted {
+            color: #9fb3c9;
+            font-size: 13px
+        }
+        
+        .upload-box {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+            border: 1px dashed rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .input,
+        textarea {
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: inherit;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical
+        }
+        
+        .small {
+            font-size: 12px;
+            color: #9fb3c9
+        }
+        
+        footer {
+            margin-top: 18px;
+            color: #89a6bf;
+            font-size: 13px;
+            text-align: center
+        }
+        /* comic-style pill */
+        
+        .pill {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            font-weight: 700;
+        }
+        /* subtle neon line dividers */
+        
+        .divider {
+            height: 1px;
+            margin: 12px 0;
+            background: linear-gradient(90deg, transparent, rgba(0, 230, 255, 0.06), transparent);
+        }
+        /* Accessibility focus */
+        
+        .btn:focus,
+        .input:focus,
+        textarea:focus {
+            outline: 3px solid rgba(0, 230, 255, 0.08)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo" aria-hidden="true">
+                <h1>B</h1>
+            </div>
+            <div class="brand">
+                <h2>Blekaut</h2>
+                <p>Ģenerē supervaroņu stila komiksu no ballītes atmiņām — viena sesija, privāti, Y2K tumšs stils.</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="card">
+                <div class="hero">
+                    <div class="hero-visual">
+                        <div class="badge">BETA</div>
+                        <svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
+              <rect x="6" y="6" rx="10" width="88" height="88" fill="#07070a" stroke="rgba(255,255,255,0.02)"/>
+              <text x="50" y="58" font-size="36" font-family="monospace" fill="#ff2bd6" text-anchor="middle">B</text>
+            </svg>
+                    </div>
+
+                    <div class="hero-copy">
+                        <h3>Rekonstruē nakti — saprotami, ātri, komiski</h3>
+                        <p>Augšupielādē līdz <span class="pill">5 bildēm</span>, ieraksti to, ko atceries vai ko tev stāstīja draugi — mēs pārvērtīsim to par divplānu komiksu: runas burbuļi, caption box un skaņas efekti (POW / BOOM).</p>
+
+                        <div class="features" aria-hidden="false">
+                            <div class="feat">
+                                <div class="dot">1</div>
+                                <div><strong>Ātra sesija</strong>
+                                    <div class="small">Nav nepieciešama reģistrācija</div>
+                                </div>
+                            </div>
+                            <div class="feat">
+                                <div class="dot">2</div>
+                                <div><strong>Privāts</strong>
+                                    <div class="small">Dati netiek saglabāti pēc sesijas</div>
+                                </div>
+                            </div>
+                            <div class="feat">
+                                <div class="dot">3</div>
+                                <div><strong>Y2K tumšs stils</strong>
+                                    <div class="small">Neona gradienti & chrome akcenti</div>
+                                </div>
+                            </div>
+                            <div class="feat">
+                                <div class="dot">4</div>
+                                <div><strong>Eksports</strong>
+                                    <div class="small">JPG / PNG / PDF</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider" aria-hidden="true"></div>
+
+                <h4>Kā tas strādā</h4>
+                <ol style="color:#b9c9da">
+                    <li>Tu ievadi to, ko atceries vai ko tev stāstīja.</li>
+                    <li>Augšupielādē līdz 5 bildēm (JPG/PNG).</li>
+                    <li>Sistēma izveido 3–12 panelu komiksu ar runas burbuļiem un skaņas efektiem.</li>
+                    <li>Skaties, rediģē un lejupielādē galīgo attēlu.</li>
+                </ol>
+
+                <div class="upload-box" role="region" aria-label="Ievade">
+                    <label class="small">Teksts: ko atceries / ko citi stāstīja</label>
+                    <textarea id="story" placeholder="Apraksti visu, ko atceries. Ievadi tiešas frāzes, kuras vēlies redzēt komiksā (latviešu, angļu, krievu)."></textarea>
+
+                    <label class="small">Augšupielādē attēlus (max 5)</label>
+                    <input type="file" id="images" accept="image/png,image/jpeg" multiple />
+
+                    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                        <button class="btn" id="startBtn" type="button" aria-controls="app">Sākt — ģenerēt komiksu</button>
+                        <button class="btn ghost" id="howBtn" type="button">Kā tas darbojas</button>
+                    </div>
+                    <div class="small" style="margin-top:8px">Privātums: dati netiks saglabāti serverī pēc sesijas. Nepublicē trešo personu materiālu bez atļaujas.</div>
+                </div>
+
+                <footer>
+                    Versija: Blekaut — MVP · Bezmaksas · Tumšs Y2K komiksu stils
+                </footer>
+            </section>
+
+            <aside class="quick card">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                    <div>
+                        <div class="muted">Ātrs starts</div>
+                        <strong style="font-size:18px">Sāc tūlīt</strong>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="small">Formāts</div>
+                        <div style="font-weight:700">JPG / PNG / PDF</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:12px">
+                    <div class="muted">Mērķis</div>
+                    <p style="margin:6px 0 0 0">Ģenerēt ātru, izklaidējošu komiksu. Komēdisks tonis. Skaņas efekti iekļauti.</p>
+                </div>
+
+                <div style="margin-top:12px">
+                    <div class="muted">Piezīmes</div>
+                    <ul style="margin:6px 0 0 0;padding-left:18px;color:#b9c9da">
+                        <li>Max 5 attēli</li>
+                        <li>Dati netiek saglabāti</li>
+                        <li>Bez sejas atpazīšanas</li>
+                    </ul>
+                </div>
+
+                <div style="margin-top:14px">
+                    <button class="btn" id="goApp">Iet uz programmu</button>
+                    <button class="btn ghost" style="margin-left:8px" id="downloadSpec">Lejupielādēt PRD (PDF)</button>
+                </div>
+
+                <div style="margin-top:12px; font-size:13px; color:#8ea6bd">
+                    <strong>Kontaktinformācija</strong><br/> Izstrāde & koncepcija — Blekaut komanda
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script>
+        // Skripts: lokāla simulācija darbībai; īsta aplikācija savienos ar /app endpointu
+        const imagesInput = document.getElementById('images');
+        const startBtn = document.getElementById('startBtn');
+        const goApp = document.getElementById('goApp');
+        const storyEl = document.getElementById('story');
+
+        function showAlert(msg) {
+            alert(msg);
+        }
+
+        startBtn.addEventListener('click', () => {
+            // Validācija
+            const files = imagesInput.files;
+            if (files.length > 5) {
+                showAlert('Lūdzu augšupielādē ne vairāk kā 5 attēlus.');
+                return;
+            }
+            if (!storyEl.value.trim() && files.length === 0) {
+                showAlert('Ievadi kaut ko, ko atceries, vai augšupielādē attēlus.');
+                return;
+            }
+
+            // Simulē nosūtīšanu uz /app vai atver jaunu logu
+            // Reāla implementācija: POST uz /app/compose ar form-data (story + images)
+            const payloadSummary = `Sāku ģenerāciju — attēli: ${files.length}, teksta simboli: ${storyEl.value.trim().length}`;
+            console.log(payloadSummary);
+            showAlert('Ģenerācija sākta. (Šī ir demo versija — reāla ģenerācija notiks serverī.)');
+
+            // redirection placeholder
+            window.location.href = '/app';
+        });
+
+        goApp.addEventListener('click', () => {
+            window.location.href = '/app';
+        });
+
+        // Demo: Lejupielādēt PRD (vienkāršs teksts)
+        document.getElementById('downloadSpec').addEventListener('click', () => {
+            const prd = `PRD — Blekaut\\n\\nMVP: one-session, 5 images, no face-recognition, JPG/PNG/PDF export.`;
+            const blob = new Blob([prd], {
+                type: 'text/plain'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Blekaut-PRD.txt';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        });
+
+        // accessibility: keyboard shortcut "G" to go to app
+        document.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 'g') {
+                window.location.href = '/app';
+            }
+        });
+    </script>
+</body>
+
+</html>
